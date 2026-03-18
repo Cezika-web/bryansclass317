@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Bryan — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Convites, eventos, would, intensificadores e “parece” em inglês</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Bryan &nbsp;•&nbsp;
+            <strong>Data:</strong> 17/03/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula com revisão de vocabulário, compreensão de vídeo, convites para eventos, usos de would, on/at e diferenças entre sounds, looks, tastes e smells.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, começamos com uma conversa breve sobre o dia do Bryan e depois fizemos uma retomada rápida de vocabulário de aulas anteriores, como <strong>scarecrow</strong> e <strong>attic</strong>. Em seguida, entramos no conteúdo principal da aula: como falar de eventos, aceitar ou recusar convites e descrever algo como “parece” em inglês, usando estruturas diferentes dependendo do sentido envolvido.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Trabalhamos especialmente a diferença entre <strong>sounds like</strong>, <strong>looks like</strong> e <strong>tastes like</strong>, mostrando que o inglês separa o “parece” de acordo com o que você está usando: audição, visão ou paladar. Também apareceu <strong>smells</strong>, ligado ao olfato. A ideia principal foi: em português a gente diz só “parece”, mas em inglês isso muda conforme o sentido usado.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, assistimos a um vídeo curto sobre dois convites: primeiro, uma palestra de uma médica sobre sal no hospital; depois, um filme no teatro. O foco foi entender o evento, o local, o horário, e perceber quando o convite foi recusado e substituído por outro mais adequado ao estilo da pessoa. Nessa parte, também revisamos expressões como <em>too bad</em>, <em>this is not for me</em>, <em>actually</em> e <em>sounds like fun</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Na segunda metade da aula, o Bryan praticou bastante a estrutura de convite com <strong>would you like to...?</strong>, além do uso de <strong>on</strong> para dias e <strong>at</strong> para horários e lugares. Foram simulados vários convites para concerto, palestra, jogo, filme e peça, exigindo respostas mais rápidas e construção de frases com informações sobre lugar, dia e hora.
+            </p>
+            <p style="margin:0;">
+              Também revisamos o papel de <strong>would</strong> como modal, a diferença dele para <strong>will</strong>, o uso de intensificadores como <strong>very</strong>, <strong>too</strong> e <strong>way</strong>, além do falso cognato <strong>actually</strong>. No final, apareceu ainda a palavra <strong>through</strong>, usada para falar intervalos de tempo, como em <em>Monday through Thursday</em>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>would you like to...?</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) você gostaria de...?</em><br>
+                <small>Would you like to go to the theater?</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>sounds like fun</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) parece divertido</em><br>
+                <small>That sounds like fun.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Vocabulário principal</h3>
+            <ul>
+              <li><strong>scarecrow</strong> – espantalho</li>
+              <li><strong>attic</strong> – sótão</li>
+              <li><strong>sounds like</strong> – parece, pelo som</li>
+              <li><strong>looks like</strong> – parece, pela aparência</li>
+              <li><strong>tastes like</strong> – parece / tem gosto de, pelo paladar</li>
+              <li><strong>smells</strong> – cheira, pelo olfato</li>
+              <li><strong>fun</strong> – divertido(a), diversão</li>
+              <li><strong>invitation</strong> – convite</li>
+              <li><strong>busy</strong> – ocupado(a)</li>
+              <li><strong>would</strong> – modal usado para ideia de “-ria”</li>
+              <li><strong>will</strong> – modal ligado ao futuro</li>
+              <li><strong>talk</strong> – palestra, conversa</li>
+              <li><strong>movie</strong> – filme</li>
+              <li><strong>play</strong> – peça de teatro</li>
+              <li><strong>theater</strong> – teatro</li>
+              <li><strong>director</strong> – diretor(a)</li>
+              <li><strong>actually</strong> – na verdade</li>
+              <li><strong>currently / nowadays</strong> – atualmente</li>
+              <li><strong>too bad</strong> – que pena</li>
+              <li><strong>style</strong> – estilo</li>
+              <li><strong>midnight</strong> – meia-noite</li>
+              <li><strong>through</strong> – através / de... até...</li>
+            </ul>
+
+            <h3>Estruturas e expressões praticadas</h3>
+            <ul>
+              <li><strong>Would you like to go...?</strong> – Você gostaria de ir...?</li>
+              <li><strong>Would you like to watch...?</strong> – Você gostaria de assistir...?</li>
+              <li><strong>I’d love to, but I’m busy then.</strong> – Eu adoraria, mas estarei ocupado nessa hora.</li>
+              <li><strong>This is not for me.</strong> – Isso não faz meu estilo / isso não é pra mim.</li>
+              <li><strong>A movie is more my style.</strong> – Filme é mais o meu estilo.</li>
+              <li><strong>Let’s meet...</strong> – Vamos nos encontrar...</li>
+              <li><strong>on Saturday / on Monday</strong> – no sábado / na segunda</li>
+              <li><strong>at 7:15 / at Brown Hospital</strong> – às 7:15 / no Brown Hospital</li>
+              <li><strong>Monday through Thursday</strong> – de segunda a quinta</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>Sounds like fun.</li>
+              <li>Looks like delicious food.</li>
+              <li>It tastes good.</li>
+              <li>It smells delicious.</li>
+              <li>I’d love to, but I’m busy then.</li>
+              <li>Would you like to go to the theater?</li>
+              <li>Would you like to watch The Little Bookstore?</li>
+              <li>This is not for me.</li>
+              <li>Actually, a movie is more my style.</li>
+              <li>Let’s meet at Brown Hospital.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Actually ≠ atualmente</strong><br>
+                ❌ <em>actually = atualmente</em><br>
+                ✅ <em>actually = na verdade</em><br>
+                Para “atualmente”, as formas mais naturais trabalhadas foram <em>currently</em> e <em>nowadays</em>.
+              </li>
+              <li><strong>Would x will</strong><br>
+                Houve correção conceitual aqui: <em>would</em> não é simplesmente futuro nem passado comum. Ele funciona como modal e, neste contexto inicial, foi explicado como trazendo a ideia de “-ria”, como em <em>I’d love to</em> = “eu adoraria”.
+              </li>
+              <li><strong>Sounds x looks</strong><br>
+                ❌ usar <em>looks like fun</em> só porque o contexto envolve um filme<br>
+                ✅ <em>sounds like fun</em> quando a pessoa está reagindo ao que ouviu sobre o evento<br>
+                O professor reforçou que a escolha depende do sentido usado, não apenas do tema geral.
+              </li>
+              <li><strong>Talk x taco / sons parecidos no listening</strong><br>
+                A aula chamou atenção para palavras que soam estranhas no áudio rápido, como <em>talk on salt</em>, e para a necessidade de apoiar a escuta no contexto.
+              </li>
+              <li><strong>Would you like to go x would you like to watch</strong><br>
+                ❌ <em>Would you like to go The Little Bookstore?</em><br>
+                ✅ <em>Would you like to watch The Little Bookstore?</em><br>
+                Se o foco é o nome da peça ou do filme, o verbo mais adequado é <em>watch</em>. Se o foco é o lugar, usamos <em>go to</em>.
+              </li>
+              <li><strong>Go to + lugar</strong><br>
+                ✅ <em>Would you like to go to the theater?</em><br>
+                Aqui o objetivo é ir ao local, por isso o <em>go to</em> funciona.
+              </li>
+              <li><strong>Too x very x way</strong><br>
+                Foi reforçado que <em>very</em> é “muito”, enquanto <em>too</em> costuma trazer ideia de excesso negativo.<br>
+                Ex.: <em>Today is very hot.</em> ≠ <em>Today is too hot.</em><br>
+                O <em>way</em> apareceu como intensificador mais natural em certos contextos, mas menos comum e menos negativo que <em>too</em>.
+              </li>
+              <li><strong>Too bad</strong><br>
+                A expressão foi trabalhada como unidade pronta.<br>
+                ✅ <em>Too bad</em> = “que pena”<br>
+                Dependendo da entonação, também pode soar irônica.
+              </li>
+              <li><strong>On x at</strong><br>
+                A aula reforçou o uso de <em>on</em> para dias e <em>at</em> para horário e ponto específico.<br>
+                ✅ <em>on Saturday</em><br>
+                ✅ <em>at 7:15</em><br>
+                ✅ <em>at Brown Hospital</em>
+              </li>
+              <li><strong>Through</strong><br>
+                Foi explicado que <em>through</em> pode significar “através”, mas também aparece em intervalos de tempo, como em <em>Monday through Thursday</em>.
+              </li>
+              <li><strong>Números e horários</strong><br>
+                O professor chamou atenção para a dificuldade do Bryan em reter números logo após ouvi-los, especialmente em horários. Esse foi um ponto identificado para reforço nas próximas revisões.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <a
+              class="media-btn"
+              href="https://youtu.be/r-YCW8Pv26Q"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">68%</span></td>
+                <td class="talk-time">~41 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Bryan</span></td>
+                <td><span class="talk-percent">32%</span></td>
+                <td class="talk-time">~19 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>LEMBRAR de LER O POS AULA DE 2 A 3X NA SEMANA</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
